@@ -1,0 +1,4 @@
+00:00:00,000  [BGM: Hopeful piano]
+00:00:00,000  [SFX: Car passing]
+00:00:20,494  [SFX: Camera shutter]
+00:00:23,811  [SFX: Phone ringing]

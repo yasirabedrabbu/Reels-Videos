@@ -1,0 +1,31 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [all, Reel1, Reel2, Reel3, Reel4, Reel5, Reel6, Long]
+        default: Reel1
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: video
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Render
+        run: |
+          list="${{ inputs.target }}"
+          if [ "$list" = "all" ]; then list="Reel1 Reel2 Reel3 Reel4 Reel5 Reel6 Long"; fi
+          for id in $list; do
+            npx remotion render src/index.ts "$id" "out/$id.mp4"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: videos
+          path: video/out/

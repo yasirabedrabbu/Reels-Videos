@@ -1,0 +1,58 @@
+# Part 1
+[BGM: Mystery piano]
+[SFX: Street noise]
+NARRATOR: [calm] প্রতিদিন অফিস থেকে ফেরার পথে তাকে দেখতাম। [slowly] সাদা দাড়ি, ছেঁড়া পাঞ্জাবি, সামনে একটা টিনের থালা। [curious] অদ্ভুত ব্যাপার হলো, তিনি কখনো কারো কাছে টাকা চাইতেন না। [thoughtful] শুধু রাস্তার দিকে তাকিয়ে থাকতেন, যেন কারো অপেক্ষা করছেন। [pause] [serious] সেদিন প্রচণ্ড বৃষ্টি। ছাতাটা এগিয়ে দিতে গিয়ে আমার চোখ আটকে গেল তার হাতে। [SFX: Heartbeat] [whispers] পঞ্চাশ লাখ টাকার রোলেক্স! [hesitant] জিজ্ঞেস করলাম, চাচা, এই ঘড়ি কোথায় পেলেন? [nervous] উনি ঘড়িটা হাতা দিয়ে ঢেকে বললেন,
+OLDMAN: [low voice] যেখানে বসে আছি, [pause] ঠিক সেখানেই এর গল্প শুরু।
+
+# Part 2
+[BGM: Deep strings]
+[SFX: Rain]
+NARRATOR: [calm] চায়ের দোকানে বসে তিনি বলতে শুরু করলেন।
+OLDMAN: [sighs] [nostalgic] বিশ বছর আগে এই শহরে আমার তিনটা ফ্যাক্টরি ছিল। [proud] গাড়ি ছিল, বাড়ি ছিল, চারপাশে অনেক আপন মানুষ ছিল। [pause] [regretful] তারপর এক বন্ধুর কথায় কিছু কাগজে সই করলাম, না পড়েই। [voice breaking] দুটো ফ্যাক্টরি চলে গেল। আপন মানুষগুলোও গেল।
+NARRATOR: [surprised] আমি বললাম, বাকি একটা?
+[SFX: Clock ticking]
+NARRATOR: [long pause] উনি চায়ের কাপ নামিয়ে রাখলেন।
+OLDMAN: [bitter] ওটা ছেলের জন্য রেখেছিলাম। [whispers] ভাবিনি, ওটাই আমার কাল হবে।
+
+# Part 3
+[BGM: Sad violin]
+[SFX: Wind, thunder]
+OLDMAN: [sad] দুই বছর আগে অসুস্থ হলাম। [softly] ছেলে বলল, হাসপাতালের কাগজ, সই করো। [pause] সই করলাম। [voice trembling] সুস্থ হয়ে দেখি, আমার ঘরের দরজায় নতুন তালা।
+NARRATOR: [long pause] [hesitant] তারপর বললাম, ঘড়িটা বিক্রি করলে তো রাজার মতো থাকতে পারেন। উনি হাসলেন।
+OLDMAN: [warmly] এটা আমার মেয়ে দিয়েছে, তার প্রথম বেতনে কিছু জমিয়ে, বাকিটা পাঁচ বছর কিস্তি দিয়ে। [crying] ছেলে সব নিল, [pause] শুধু এটা দিইনি।
+
+# Part 4
+[BGM: Hopeful piano]
+[SFX: Car passing]
+OLDMAN: [sad] মেয়ে বিদেশে থাকে। ছেলে তাকে বলেছে, আমি গ্রামে আছি, ফোন ধরতে পারি না।
+NARRATOR: [determined] আমি বললাম, চাচা, তার জানার অধিকার আছে। একটা ছবি তুলি? [fearful] উনি ভয় পেলেন।
+OLDMAN: [fearful] ও যদি না আসে?
+NARRATOR: [gently] আর যদি আসে? [long pause] অনেকক্ষণ পর তিনি মাথা নাড়লেন। [SFX: Camera shutter] [calm] পোস্ট করলাম। [suspenseful] রাত তিনটায় ফোন বাজল। [SFX: Phone ringing] [nervous] ওপাশে এক মহিলার কাঁপা গলা,
+DAUGHTER: [voice trembling] উনি কি এখনো রেলগেটের পাশের ওই ফুটপাতে বসে আছেন?
+NARRATOR: [shocked] আমি তো পোস্টে জায়গার নাম লিখিনি!
+
+# Part 5
+[BGM: Uplifting strings]
+[SFX: Car door]
+NARRATOR: [hopeful] পরদিন বিকেলে তিনি এলেন। [excited] দৌড়ে এসে বৃদ্ধকে জড়িয়ে ধরলেন।
+DAUGHTER: [crying] বাবা! তুমি এখানেই বসে ছিলে?
+OLDMAN: [tearful] জানতাম, তুই আমাকে খুঁজলে আগে এখানেই আসবি।
+NARRATOR: [confused] আমি কিছুই বুঝলাম না। [sniffs] মহিলা চোখ মুছে বললেন,
+DAUGHTER: [softly] ত্রিশ বছর আগে এক বৃষ্টির রাতে, ঠিক এই ফুটপাতে একটা পাঁচ বছরের মেয়ে জ্বরে কাঁপছিল। [sad] সবাই পাশ কাটিয়ে গিয়েছিল। [pause] একটা গাড়ি থেমেছিল। [SFX: Silence] [softly] সেই মেয়েটা আমি। [long pause] উনি আমার জন্মদাতা বাবা না।
+NARRATOR: [emotional] যাকে রাস্তা থেকে তুলে এনেছিলেন, সে-ই ফিরল। [slowly] আর যাকে জন্ম দিয়েছিলেন, সে রাস্তায় নামাল।
+
+# Part 6
+[BGM: Tense, then warm piano]
+[SFX: Car brakes]
+NARRATOR: [tense] ঠিক তখনই ছেলে এসে হাজির।
+SON: [annoyed] বাবা, বাড়ি চলো। লোকে ছি ছি করছে। [angry] আর ওই মেয়ে তোমার কেউ না!
+NARRATOR: [firm] বৃদ্ধ উঠে দাঁড়ালেন। ঘড়িটা খুলে ছেলের হাতে দিলেন।
+OLDMAN: [calm] পেছনে কী লেখা, পড়।
+NARRATOR: ছেলে পড়ল,
+SON: [hesitant] বাবা, তুমি সেদিন থেমেছিলে। [pause] তাই আমি আছি।
+NARRATOR: [quietly] ছেলের হাত কাঁপতে লাগল। বৃদ্ধ ঘড়িটা ফিরিয়ে নিয়ে বললেন,
+OLDMAN: [deeply emotional] রক্ত দিয়ে সন্তান হয় বাবা, [pause] আপন হয় না।
+[SFX: Soft piano]
+NARRATOR: [warmly] যাওয়ার আগে মেয়েটা আমাকে বলল,
+DAUGHTER: [gently] আপনিও থেমেছিলেন।
+NARRATOR: [sincere] পথে কাউকে দেখলে একবার থামবেন। হয়তো তার গল্পটা শোনার কেউ নেই। [cheerful] ভালো লাগলে শেয়ার করুন, আর গল্প জোনাকি সাবস্ক্রাইব করুন।
