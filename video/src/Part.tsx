@@ -1,6 +1,6 @@
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Captions } from "./Captions";
+import { CaptionPill } from "./CaptionPill";
 import { Dust, Fireflies, Glow, Hearts, Rain, TextOverlay, Tint, Vignette } from "./Fx";
 import { Insert } from "./Inserts";
 import { Stage } from "./Stage";
@@ -94,7 +94,7 @@ export const Part = ({ part }: { part: number }) => {
           <Audio src={staticFile("heartbeat.wav")} volume={0.30} />
         </Sequence>
       )}
-      <Captions captions={timeline[part - 1].captions} />
+      <CaptionPill part={part} />
     </AbsoluteFill>
   );
 };
