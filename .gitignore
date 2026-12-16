@@ -1,22 +1,13 @@
-# Dependencies
-node_modules/
+﻿node_modules/
 **/node_modules/
-
-# Build outputs
-.next/
-out/
+.cache/
+**/.cache/
 dist/
 build/
-
-# Environment variables
+__pycache__/
+*.pyc
 .env
 .env.*
 !.env.example
 
-# Logs
-*.log
-npm-debug.log*
-
-# OS files
-.DS_Store
-Thumbs.db
+.git-backup-before-filter-repo/
