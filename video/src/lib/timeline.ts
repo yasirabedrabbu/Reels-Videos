@@ -1,4 +1,4 @@
-import type { Emotion } from "../types";
+﻿import type { Emotion } from "../types";
 
 export type Line = {
   start: number;
