@@ -5,7 +5,7 @@
 00:00:41,150  [SFX: Rain]
 00:01:05,355  [SFX: Clock ticking]
 00:01:16,723  [BGM: Sad violin]
-00:01:16,723  [SFX: Wind, thunder]
+00:01:16,723  [SFX: ]
 00:01:48,159  [BGM: Hopeful piano]
 00:01:48,159  [SFX: Car passing]
 00:02:08,653  [SFX: Camera shutter]

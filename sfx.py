@@ -16,8 +16,6 @@ SOUNDS = {
     # name: (seconds, function(t, state))
     "rain": (4, lambda t, s: noise(t, s, 0.6) * 0.25),
     "street": (3, lambda t, s: noise(t, s, 0.04) * 0.8),
-    "wind": (4, lambda t, s: noise(t, s, 0.02) * (1.2 + tone(0.4, t))),
-    "thunder": (3, lambda t, s: noise(t, s, 0.015) * 5 * math.exp(-1.3 * t)),
     "heartbeat": (2, lambda t, s: tone(55, t) * math.exp(-18 * (t % 0.5)) * 0.8),
     "tick": (3, lambda t, s: tone(2200, t) * math.exp(-90 * (t % 0.5)) * 0.4),
     "shutter": (0.4, lambda t, s: noise(t, s, 0.9) * math.exp(-60 * (t % 0.14))),

@@ -6,13 +6,13 @@ import numpy as np
 import config as C
 import run
 import sfx
-import shots as S
+import shots as 
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT / "video" / "public"
 SRC = ROOT / "video" / "src"
 CUES = {"heartbeat": "heartbeat", "rain": "rain", "street": "street", "clock": "tick",
-        "wind": "wind", "thunder": "thunder", "passing": "car", "shutter": "shutter",
+         "passing": "car", "shutter": "shutter",
         "ringing": "ring", "car door": "door", "brakes": "brake", "piano": "piano"}
 
 # Cartesia emotion -> character er mukher bhab
