@@ -1,5 +1,7 @@
-import array, json, math, sys, wave
+import json, math, sys, wave
 from pathlib import Path
+
+import numpy as np
 
 import config as C
 import run
@@ -13,17 +15,51 @@ CUES = {"heartbeat": "heartbeat", "rain": "rain", "street": "street", "clock": "
         "wind": "wind", "thunder": "thunder", "passing": "car", "shutter": "shutter",
         "ringing": "ring", "car door": "door", "brakes": "brake", "piano": "piano"}
 
+# Cartesia emotion -> character er mukher bhab
+EMO = {"calm": "neutral", "curious": "neutral", "contemplative": "neutral", "determined": "neutral",
+       "surprised": "shocked", "mysterious": "neutral", "hesitant": "neutral", "anxious": "scared",
+       "nostalgic": "sad", "proud": "happy", "apologetic": "sad", "disappointed": "sad", "sad": "sad",
+       "scared": "scared", "affectionate": "happy", "anticipation": "happy", "excited": "happy",
+       "confused": "neutral", "frustrated": "angry", "angry": "angry", "happy": "happy", None: "neutral"}
 
-def mouth_levels(audio):
-    samples = array.array("h", audio)
+
+def mouth_shapes(audio):
+    """Prottek 1/30 sec er jonno mukher akriti (A-H, X). Rhubarb er moto na, kintu volume ar sur dekhe."""
+    x = np.frombuffer(audio, dtype=np.int16).astype(np.float32)
     step = C.RATE // 30
-    loud = []
-    for i in range(0, len(samples), step):
-        block = samples[i:i + step]
-        loud.append(math.sqrt(sum(s * s for s in block) / len(block)))
-    top = sorted(loud)[int(len(loud) * 0.95)] or 1
-    return [0 if v < top * 0.12 else 1 if v < top * 0.35 else 2 if v < top * 0.65 else 3
-            for v in loud]
+    n = len(x) // step
+    if n == 0:
+        return ""
+    win = np.hanning(step)
+    freqs = np.fft.rfftfreq(step, 1.0 / C.RATE)
+    rms, zcr, cent = [], [], []
+    for i in range(n):
+        b = x[i * step:(i + 1) * step]
+        rms.append(float(np.sqrt(np.mean(b * b))))
+        zcr.append(float(np.mean(np.abs(np.diff(np.sign(b))) > 0)))
+        mag = np.abs(np.fft.rfft(b * win)) + 1e-9
+        cent.append(float((freqs * mag).sum() / mag.sum()))
+    top = float(np.percentile(rms, 95)) or 1.0
+    out = []
+    for r, z, c in zip(rms, zcr, cent):
+        o = r / top
+        if o < 0.1:
+            s = "X"
+        elif z > 0.22 and o < 0.7:
+            s = "B"
+        elif o < 0.22:
+            s = "A"
+        elif o < 0.42:
+            s = "F" if c < 900 else "B"
+        elif o < 0.68:
+            s = "E" if c < 1100 else ("C" if c < 1900 else "H")
+        else:
+            s = "D" if c < 1500 else "C"
+        out.append(s)
+    for i in range(1, len(out) - 1):
+        if out[i - 1] == out[i + 1] and out[i] != out[i - 1]:
+            out[i] = out[i - 1]
+    return "".join(out)
 
 
 def plan(part, captions, total):
@@ -40,8 +76,9 @@ def plan(part, captions, total):
             start = max(0.0, prev - 0.1)
         else:
             prev = start = float(at)
-        items.append({"id": f"p{part}s{n}", "start": start, "end": 0.0, "move": sh["move"],
-                      "fx": sh["fx"], "text": sh["text"], "tstyle": sh["tstyle"]})
+        item = {k: v for k, v in sh.items() if k != "at"}
+        item.update({"id": f"p{part}s{n}", "start": start, "end": 0.0})
+        items.append(item)
     for a, b in zip(items, items[1:]):
         a["end"] = b["start"]
     items[-1]["end"] = total
@@ -57,7 +94,7 @@ def main():
     run.CACHE.mkdir(exist_ok=True)
     timeline = []
     for number, items in enumerate(run.parse(), 1):
-        audio, captions, cues = bytearray(), [], []
+        audio, captions, cues, lines = bytearray(), [], [], []
         for kind, value in items:
             if kind == "pause":
                 audio += run.silence(value)
@@ -69,6 +106,8 @@ def main():
                 who, text, emotion, _ = value
                 clip = run.trim(run.tts(*value))
                 start, dur = run.length(audio), run.length(clip)
+                lines.append({"start": start, "end": start + dur, "speakerIds": [who.lower()],
+                              "spokenText": text, "emotion": EMO.get(emotion, "neutral"), "sceneStart": start})
                 pieces = run.chunks(text)
                 total = sum(map(len, pieces))
                 for piece in pieces:
@@ -82,9 +121,14 @@ def main():
         with wave.open(str(PUBLIC / f"part{number}.wav"), "wb") as w:
             w.setparams((1, 2, C.RATE, 0, "NONE", "NONE"))
             w.writeframes(bytes(audio))
+        shot_plan = plan(number, captions, total_sec)
+        for ln in lines:
+            for sh in shot_plan:
+                if sh["start"] <= ln["start"] < sh["end"] and sh.get("emo"):
+                    ln["emotion"] = sh["emo"]
         timeline.append({"part": number, "duration": total_sec, "captions": captions, "cues": cues,
-                         "shots": plan(number, captions, total_sec), "mouth": mouth_levels(bytes(audio))})
-        print(f"part{number}: {total_sec:.1f} sec, {len(timeline[-1]['shots'])} shots, {len(cues)} sfx")
+                         "lines": lines, "shots": shot_plan, "mouth": mouth_shapes(bytes(audio))})
+        print(f"part{number}: {total_sec:.1f} sec, {len(shot_plan)} shots, {len(cues)} sfx")
     sfx.make_all(PUBLIC)
     (SRC / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), encoding="utf-8")
 

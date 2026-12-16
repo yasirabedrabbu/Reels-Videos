@@ -1,134 +1,123 @@
-STYLE = ("2D flat vector cartoon illustration, Bangladeshi city setting, clean dark outlines, "
-         "soft cel shading, rich layered detail, warm cinematic lighting, depth of field, "
-         "highly detailed, no text, no letters, no watermark")
-
-CHARS = {
-    "NARRATOR": "young Bangladeshi man about 28, short black hair, clean shaven, blue shirt with rolled sleeves, "
-                "dark trousers, brown leather office bag, black umbrella",
-    "OLDMAN": "70 year old Bangladeshi man, long white beard, thin face, gentle sad eyes, torn off-white panjabi, "
-              "luxury gold wristwatch with a green dial on his wrist, a tin plate",
-    "DAUGHTER": "35 year old Bangladeshi woman, long black hair tied back, light mint salwar kameez with cream dupatta, "
-                "small gold earrings, red trolley bag",
-    "SON": "40 year old Bangladeshi man, neat short black hair, wine-red expensive shirt, black sunglasses, "
-           "dark trousers, arrogant posture",
-}
+HOOK = "ভিক্ষুকের হাতে ৫০ লাখের ঘড়ি?"
+ENGRAVE = "বাবা, তুমি সেদিন\nথেমেছিলে।\nতাই আমি আছি।"
 
 
-def shot(at, who, scene, move="push", fx="", text=None, tstyle=None):
-    return {"at": at, "who": [w for w in who.split(",") if w], "scene": scene,
-            "move": move, "fx": fx, "text": text, "tstyle": tstyle}
+def A(who, x, pose="stand", hold=None, item=None, lean=0, walk=None):
+    return {"who": who, "x": x, "pose": pose, "hold": hold, "item": item, "lean": lean,
+            "walk": list(walk) if walk else None}
 
 
-# at = caption-er shobdo (oi shobdo jekhane shuru hoy shekhane shot bodlabe) ba second
+def car(x0, x1, back=False, lights=False):
+    return {"kind": "car", "x0": x0, "x1": x1, "back": back, "lights": lights}
+
+
+def desk(x):
+    return {"kind": "desk", "x0": x, "x1": x, "back": False, "lights": False}
+
+
+def shot(at, scene, mood, cam, cast=(), move="push", fx="", insert=None, text=None, tstyle=None,
+         emo=None, props=()):
+    return {"at": at, "scene": scene, "mood": mood, "cam": cam, "cast": list(cast), "move": move,
+            "fx": fx, "insert": insert, "text": text, "tstyle": tstyle, "emo": emo, "props": list(props)}
+
+
 SHOTS = {
     1: [
-        shot(0, "OLDMAN", "extreme close-up of an old man's thin wrist wearing a luxury gold wristwatch with a green dial, "
-             "raindrops running over the glass, torn off-white sleeve, golden glint, dark blue rainy evening background",
-             "push", "rain,glow", "ভিক্ষুকের হাতে ৫০ লাখের ঘড়ি?", "hook"),
-        shot("সাদা", "OLDMAN", "old beggar sitting cross-legged on a rainy city footpath beside a shop shutter, tin plate in front "
-             "of him, wet street, warm shop light, medium shot", "push", "rain"),
-        shot("অদ্ভুত", "OLDMAN", "close-up of the old man's face, calm waiting eyes looking toward the road, empty tin plate, "
-             "he is not begging", "right", "rain"),
-        shot("সেদিন", "NARRATOR,OLDMAN", "wide shot, heavy rain at dusk, tin-roof tea stall, rain trees, street lamp glow, puddle "
-             "reflections, narrator walking home holding a black umbrella, old man sitting far away on the footpath",
+        shot(0, "street", "rain", "close", insert="watch", fx="rain,glow", text=HOOK, tstyle="hook"),
+        shot("সাদা", "street", "rain", "medium", [A("OLDMAN", 0.5, "sit", item="plate")], fx="rain"),
+        shot("অদ্ভুত", "street", "rain", "close", [A("OLDMAN", 0.5, "sit", item="plate")], "right", "rain", emo="sad"),
+        shot("সেদিন", "street", "rain", "wide",
+             [A("NARRATOR", 0.3, item="umbrella,bag", hold="umbrella,bagarm"), A("OLDMAN", 0.72, "sit", item="plate")],
              "pull", "rain,storm"),
-        shot("ছাতাটা", "NARRATOR,OLDMAN", "narrator bending forward holding his umbrella over the old man, his eyes drawn to the old "
-             "man's hand, rain, over-the-shoulder medium shot", "push", "rain"),
-        shot("পঞ্চাশ", "OLDMAN", "extreme close-up of a trembling hand with a gold green-dial wristwatch, gold light glint, dark "
-             "rainy background", "push", "rain,glow,flash"),
-        shot("জিজ্ঞেস", "NARRATOR,OLDMAN", "two-shot, narrator crouching and asking a question, old man looking up with wary eyes, "
-             "rain falling, warm lamp light", "left", "rain"),
-        shot("উনি", "OLDMAN", "old man covering the watch with his torn sleeve, nervous face half in shadow, rain", "push", "rain"),
+        shot("ছাতাটা", "street", "rain", "medium",
+             [A("NARRATOR", 0.34, item="umbrella,bag", hold="umbrella,bagarm", lean=5),
+              A("OLDMAN", 0.7, "sit", item="plate")], fx="rain"),
+        shot("পঞ্চাশ", "street", "rain", "close", insert="watch", fx="rain,glow,flash"),
+        shot("জিজ্ঞেস", "street", "rain", "medium",
+             [A("NARRATOR", 0.3, "sit"), A("OLDMAN", 0.7, "sit", item="plate")], "left", "rain"),
+        shot("উনি", "street", "rain", "close", [A("OLDMAN", 0.5, "sit", hold="clasp", item="plate")], fx="rain", emo="scared"),
     ],
     2: [
-        shot(0, "NARRATOR,OLDMAN", "inside a small tea stall during rain, narrator and old man sitting on a wooden bench, two "
-             "steaming tea cups, warm yellow light, medium shot", "push"),
-        shot("বিশ", "OLDMAN", "flashback: the same man 20 years younger, black hair and black mustache, wearing a fine suit, "
-             "standing proudly in front of a big factory with three chimneys", "pull", "sepia"),
-        shot("গাড়ি", "OLDMAN", "flashback: prosperous black-haired man beside a black car and a large house, relatives and friends "
-             "smiling and congratulating him, joyful crowd", "right", "sepia"),
-        shot("তারপর", "OLDMAN", "flashback: at a desk, a smirking friend slides papers toward the trusting businessman who signs "
-             "without reading, dim lamp, ominous mood", "left", "sepia"),
-        shot("দুটো", "", "flashback: two factory gates chained shut, dark silhouettes of workers walking away, colors fading, "
-             "sad mood", "pull", "sepia"),
-        shot("বাকি", "NARRATOR,OLDMAN", "back at the tea stall, narrator asking a question while the old man slowly lowers his tea "
-             "cup, tense warm light", "push"),
-        shot("ওটা", "OLDMAN", "close-up of the old man's face, bitter eyes filled with tears, steam from the tea cup, whispering",
-             "push", "glow"),
+        shot(0, "tea", "dusk", "medium",
+             [A("NARRATOR", 0.3, "sit", item="bench"), A("OLDMAN", 0.7, "sit", item="bench")]),
+        shot("বিশ", "factory", "golden", "medium", [A("OLDMAN_Y", 0.5)], "pull", "sepia,glow", emo="happy"),
+        shot("গাড়ি", "street", "golden", "medium",
+             [A("EXTRA1", 0.22), A("OLDMAN_Y", 0.5), A("EXTRA2", 0.8)], "right", "sepia", emo="happy",
+             props=[car(-0.3, 0.2, back=True)]),
+        shot("তারপর", "office", "dusk", "medium",
+             [A("OLDMAN_Y", 0.3, "sit", hold="clasp"), A("FRIEND", 0.74)], "left", "sepia", emo="sneaky",
+             props=[desk(0.3)]),
+        shot("দুটো", "factory_closed", "dusk", "wide",
+             [A("EXTRA1", 0.35, walk=(0.35, 0.1)), A("EXTRA2", 0.5, walk=(0.5, 0.2))], "pull", "sepia", emo="sad"),
+        shot("বাকি", "tea", "dusk", "medium",
+             [A("NARRATOR", 0.3, "sit", item="bench"), A("OLDMAN", 0.7, "sit", item="bench")]),
+        shot("ওটা", "tea", "dusk", "close", [A("OLDMAN", 0.5, "sit", item="bench")], fx="glow", emo="sad"),
     ],
     3: [
-        shot(0, "OLDMAN", "flashback: the old man lying weak in a hospital bed in a dim ward, IV drip, tired face, cold blue light",
-             "push"),
-        shot("ছেলে", "OLDMAN,SON", "the son in sunglasses and wine-red shirt pushing a paper and pen toward his sick father in the "
-             "hospital bed, cold smile", "left"),
-        shot("সুস্থ", "OLDMAN", "the recovered old man with a small bundle standing in front of his own house door at dusk, shocked",
-             "push"),
-        shot("তালা", "", "extreme close-up of a brand-new shiny padlock on an old wooden door, lightning flash, dark blue night",
-             "push", "flash,storm"),
-        shot("তারপর", "NARRATOR,OLDMAN", "rainy footpath at night, narrator gently speaking to the old man who smiles faintly, "
-             "medium two-shot, wind", "right", "rain,storm"),
-        shot("এটা", "DAUGHTER,OLDMAN", "flashback: young woman, the daughter around 25, shyly handing a small gift box with a gold "
-             "wristwatch to her proud father, warm golden light", "push", "glow"),
-        shot("ছেলে", "SON,OLDMAN", "the son in sunglasses carrying away documents and keys from a big house while the old man stands "
-             "at the doorway, cold light", "left"),
-        shot("শুধু", "OLDMAN", "close-up of the old man's hand clutching the gold watch against his chest, tears, soft light",
-             "push", "glow,rain"),
+        shot(0, "hospital", "night", "medium", [A("OLDMAN", 0.5, "sit", item="blanket")], emo="sad"),
+        shot("ছেলে", "hospital", "night", "medium",
+             [A("OLDMAN", 0.3, "sit", item="blanket"), A("SON", 0.72, item="paper", hold="paperarm")], "left"),
+        shot("সুস্থ", "door", "dusk", "medium", [A("OLDMAN", 0.5, item="bundle", hold="bagarm")], emo="shocked"),
+        shot("তালা", "door", "night", "close", insert="padlock", fx="flash,storm"),
+        shot("তারপর", "street", "night", "medium",
+             [A("NARRATOR", 0.3), A("OLDMAN", 0.7, "sit", item="plate")], "right", "rain,storm"),
+        shot("এটা", "lounge", "golden", "medium",
+             [A("DAUGHTER_Y", 0.32, item="gift", hold="clasp"), A("OLDMAN", 0.68)], fx="glow", emo="happy"),
+        shot("ছেলে", "door", "dusk", "medium",
+             [A("OLDMAN", 0.3), A("SON", 0.72, item="paper", hold="paperarm")], "left", emo="sad"),
+        shot("শুধু", "street", "rain", "close", insert="watch", fx="glow,rain"),
     ],
     4: [
-        shot(0, "OLDMAN", "old man sitting at dusk on the footpath looking up at an airplane crossing the evening sky, longing eyes",
-             "pull"),
-        shot("ছেলে", "SON", "son in sunglasses on a phone call in a luxury room, lying calmly, cold light", "left"),
-        shot("চাচা", "NARRATOR,OLDMAN", "narrator sitting beside the old man putting a hand on his shoulder, warm tea stall light, "
-             "gentle mood", "push"),
-        shot("একটা", "NARRATOR,OLDMAN", "narrator raising a smartphone to take a photo of the old man who looks hesitant, evening "
-             "footpath", "right"),
-        shot("ভয়", "OLDMAN", "close-up of the old man's frightened hopeful eyes, trembling lips", "push"),
-        shot("পোস্ট", "NARRATOR", "night, narrator typing on his phone in a dark room, screen glow on his face, hearts and shares "
-             "floating up", "push", "glow"),
-        shot("রাত", "NARRATOR", "3 AM bedroom, phone glowing and ringing on the bedside table, narrator waking up, dark blue light",
-             "pull", "glow"),
-        shot("ওপাশে", "DAUGHTER", "close-up of the daughter abroad at night in a small apartment, holding a phone with trembling "
-             "hands, tears in her eyes, city lights through the window", "push", "glow"),
-        shot("লিখিনি", "NARRATOR", "narrator shocked, wide eyes, phone in hand, dark room lit by the screen", "push", "flash"),
+        shot(0, "street", "dusk", "medium", [A("OLDMAN", 0.5, "sit", item="plate")], "pull", "plane", emo="sad"),
+        shot("ছেলে", "lounge", "night", "medium", [A("SON", 0.5, item="phone", hold="phoneup")], emo="sneaky"),
+        shot("চাচা", "tea", "dusk", "medium",
+             [A("NARRATOR", 0.3, "sit", item="bench"), A("OLDMAN", 0.7, "sit", item="bench")]),
+        shot("একটা", "street", "dusk", "medium",
+             [A("NARRATOR", 0.3, item="phone", hold="phoneup"), A("OLDMAN", 0.7, "sit", item="plate")], "right"),
+        shot("ভয়", "street", "dusk", "close", [A("OLDMAN", 0.5, "sit", item="plate")], emo="scared"),
+        shot("পোস্ট", "room", "night", "medium", [A("NARRATOR", 0.5, "sit", item="phone", hold="phoneup")], fx="glow,hearts"),
+        shot("রাত", "room", "night", "close", insert="ring", fx="glow"),
+        shot("ওপাশে", "apt", "night", "close", [A("DAUGHTER", 0.5, item="phone", hold="phoneup")], fx="glow", emo="cry"),
+        shot("লিখিনি", "room", "night", "close", [A("NARRATOR", 0.5, "sit", item="phone", hold="phoneup")],
+             fx="glow,flash", emo="shocked"),
     ],
     5: [
-        shot(0, "DAUGHTER", "golden afternoon, a black car stopping beside a city footpath, the daughter stepping out with a red "
-             "trolley bag, wind in her hair", "push", "glow"),
-        shot("দৌড়ে", "DAUGHTER", "the daughter running along the footpath with open arms toward the old man far ahead, golden "
-             "light", "right", "glow"),
-        shot("বাবা", "DAUGHTER,OLDMAN", "the daughter hugging the old man tightly, both crying, golden sunset glow, close two-shot",
-             "push", "glow"),
-        shot("জানতাম", "OLDMAN", "close-up of the old man smiling through tears, soft golden light", "push", "glow"),
-        shot("ত্রিশ", "", "flashback: rainy night, a five-year-old Bangladeshi girl in a torn frock shivering with fever on a city "
-             "footpath, cold blue light", "push", "rain,flash,sepia"),
-        shot("সবাই", "", "flashback: people with umbrellas walking past the shivering little girl without looking, rain, cold "
-             "light", "left", "rain,sepia"),
-        shot("গাড়ি", "OLDMAN", "flashback: a car stops, a younger black-haired man steps out with an umbrella and lifts the little "
-             "girl in his arms, headlights glowing through rain", "push", "rain,sepia"),
-        shot("সেই", "DAUGHTER", "back to the present, close-up of the daughter's tearful face looking straight ahead, golden light",
-             "push", "glow"),
-        shot("যাকে", "DAUGHTER,OLDMAN", "wide shot of father and daughter sitting side by side on the footpath, her head on his "
-             "shoulder, warm sunset, city background", "pull", "glow"),
+        shot(0, "street", "golden", "wide", [A("DAUGHTER", 0.62, item="trolley", hold="trolley")], fx="glow",
+             props=[car(-0.4, 0.15, back=True)]),
+        shot("দৌড়ে", "street", "golden", "medium",
+             [A("DAUGHTER", 0.2, walk=(0.15, 0.5), hold="reach"), A("OLDMAN", 0.8, "sit", item="plate")], "right", "glow"),
+        shot("বাবা", "street", "golden", "medium",
+             [A("DAUGHTER", 0.43, hold="hug", lean=6), A("OLDMAN", 0.57, hold="hug", lean=-6)], fx="glow", emo="cry"),
+        shot("জানতাম", "street", "golden", "close", [A("OLDMAN", 0.5)], fx="glow", emo="cry"),
+        shot("ত্রিশ", "street", "night", "medium", [A("CHILD", 0.5, "sit")], fx="rain,flash,sepia", emo="scared"),
+        shot("সবাই", "street", "night", "medium",
+             [A("EXTRA1", 0.2, item="umbrella", hold="umbrella", walk=(0.1, 0.4)), A("CHILD", 0.55, "sit"),
+              A("EXTRA2", 0.9, item="umbrella", hold="umbrella", walk=(0.9, 0.62))],
+             "left", "rain,sepia", emo="scared"),
+        shot("গাড়ি", "street", "night", "medium",
+             [A("CHILD", 0.36, "sit"), A("OLDMAN_Y", 0.62, item="umbrella", hold="umbrella")], fx="rain,sepia",
+             props=[car(-0.45, -0.1, back=True, lights=True)]),
+        shot("সেই", "street", "golden", "close", [A("DAUGHTER", 0.5)], fx="glow", emo="cry"),
+        shot("যাকে", "street", "golden", "medium",
+             [A("OLDMAN", 0.44, "sit", lean=3), A("DAUGHTER", 0.58, "sit", lean=-3)], "pull", "glow", emo="happy"),
     ],
     6: [
-        shot(0, "SON", "sunset, an expensive car braking, the son in sunglasses stepping out stiffly, tense mood", "push", "glow"),
-        shot("বাবা", "SON,OLDMAN,DAUGHTER", "the son pointing angrily at the daughter, old man and daughter standing together in the "
-             "foreground, tense sunset footpath", "left"),
-        shot("বৃদ্ধ", "OLDMAN", "the old man standing slowly, unclasping his gold watch from his wrist, calm dignified face, low "
-             "angle, sunset", "push", "glow"),
-        shot("পেছনে", "OLDMAN,SON", "close-up of the old man's hand giving the gold watch to the son's hand, soft light",
-             "push", "glow"),
-        shot("থেমেছিলে", "", "extreme close-up of the back of a gold wristwatch with an empty polished engraved plate in the "
-             "center, golden glow", "push", "glow", "বাবা, তুমি সেদিন\nথেমেছিলে।\nতাই আমি আছি।", "engrave"),
-        shot("কাঁপতে", "SON", "close-up of the son's trembling hand holding the watch, his face ashamed, eyes wet", "push"),
-        shot("রক্ত", "OLDMAN", "low-angle shot of the old man, calm and powerful, warm sunset behind him", "push", "glow"),
-        shot("আপনিও", "DAUGHTER", "the daughter smiling warmly with tears, looking toward the camera, soft sunset light",
-             "push", "glow"),
-        shot("পথে", "NARRATOR", "narrator walking alone on a dusk footpath, slowing to look at a lonely person sitting by the "
-             "wall, warm lamp light", "pull"),
-        shot("ভালো", "OLDMAN,DAUGHTER", "wide shot, old man and daughter walking away hand in hand toward the sunset, the son "
-             "standing small behind them, long shadows", "pull", "glow"),
-        shot("সাবস্ক্রাইব", "", "dusk with floating fireflies over an empty city footpath, deep blue and warm gold, peaceful",
-             "push", "glow", "গল্প জোনাকি", "subscribe"),
+        shot(0, "street", "sunset", "wide", [A("OLDMAN", 0.2), A("DAUGHTER", 0.36), A("SON", 0.78)], fx="glow",
+             props=[car(1.4, 0.97, back=True)]),
+        shot("বাবা", "street", "sunset", "medium",
+             [A("SON", 0.25, hold="point"), A("OLDMAN", 0.6), A("DAUGHTER", 0.82)], "left", "glow", emo="angry"),
+        shot("বৃদ্ধ", "street", "sunset", "close", [A("OLDMAN", 0.5, hold="clasp")], fx="glow"),
+        shot("পেছনে", "street", "sunset", "medium",
+             [A("OLDMAN", 0.33, hold="clasp"), A("SON", 0.67, hold="clasp")], fx="glow"),
+        shot("থেমেছিলে", "street", "sunset", "close", insert="engrave", fx="glow", text=ENGRAVE, tstyle="engrave"),
+        shot("কাঁপতে", "street", "sunset", "close", [A("SON", 0.5)], emo="sad"),
+        shot("রক্ত", "street", "sunset", "close", [A("OLDMAN", 0.5)], fx="glow"),
+        shot("আপনিও", "street", "sunset", "close", [A("DAUGHTER", 0.5)], fx="glow", emo="happy"),
+        shot("পথে", "street", "dusk", "medium",
+             [A("NARRATOR", 0.3, walk=(0.2, 0.45)), A("EXTRA1", 0.78, "sit", item="plate")], "right"),
+        shot("ভালো", "street", "sunset", "wide",
+             [A("SON", 0.15), A("OLDMAN", 0.5, walk=(0.42, 0.62)), A("DAUGHTER", 0.6, walk=(0.52, 0.72))],
+             "pull", "glow", emo="happy"),
+        shot("সাবস্ক্রাইব", "street", "night", "wide", [], fx="fireflies,glow", text="গল্প জোনাকি", tstyle="subscribe"),
     ],
 }

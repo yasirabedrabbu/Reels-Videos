@@ -1,11 +1,13 @@
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
-import { Dust, Glow, Rain, TextOverlay, Vignette } from "./Fx";
+import { Dust, Fireflies, Glow, Hearts, Rain, TextOverlay, Tint, Vignette } from "./Fx";
+import { Insert } from "./Inserts";
+import { Stage } from "./Stage";
+import type { Timeline } from "./lib/timeline";
 import { FPS, ShotData, shotsOf, timeline } from "./data";
 
 const FADE = 10;
-
 // [scale start, scale end, x start %, x end %, y start %, y end %]
 const MOVES: Record<string, number[]> = {
   push: [1.04, 1.18, 0, 0, 0, 0],
@@ -17,37 +19,45 @@ const MOVES: Record<string, number[]> = {
 };
 const ease = (p: number) => p * p * (3 - 2 * p);
 
-const ShotView = ({ shot, dur, first, mouth }: {
-  shot: ShotData; dur: number; first: boolean; mouth: number[];
+type PartData = { lines: Timeline["lines"]; duration: number; mouth: string };
+
+const ShotView = ({ shot, dur, first, tl, shapes, part }: {
+  shot: ShotData; dur: number; first: boolean; tl: Timeline; shapes: string; part: number;
 }) => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const vertical = height > width;
+  const { fps } = useVideoConfig();
   const fx = shot.fx.split(",");
   const p = ease(Math.min(1, frame / dur));
+  const now = frame / fps;
+  const t = shot.start + now;
   const m = MOVES[shot.move] ?? MOVES.push;
   const mix = (a: number, b: number) => a + (b - a) * p;
-  const level = mouth[Math.floor((shot.start + frame / fps) * 30)] ?? 0;
-  const scale = mix(m[0], m[1]) + level * 0.0025;
+  const zoom = mix(m[0], m[1]);
   const opacity = first ? 1 : interpolate(frame, [0, FADE], [0, 1], { extrapolateRight: "clamp" });
   const filter = fx.includes("sepia")
     ? "sepia(0.85) contrast(1.05) saturate(0.9) brightness(0.95)"
-    : "contrast(1.06) saturate(1.08)";
-  const t = frame / fps;
+    : "contrast(1.05) saturate(1.08)";
+  const pan = (shot.move === "left" ? mix(70, -70) : shot.move === "right" ? mix(-70, 70) : 0) + Math.sin(t * 0.4) * 18;
   const flash = Math.max(0, 1 - frame / 14) * (fx.includes("flash") ? 0.85 : 0)
     + (fx.includes("storm") && (t + 2) % 3.5 < 0.12 ? 0.5 : 0);
+  const transform = shot.insert
+    ? `translate(${mix(m[2], m[3])}%, ${mix(m[4], m[5])}%) scale(${zoom})`
+    : `scale(${1 + (zoom - 1) * 0.6})`;
 
   return (
     <AbsoluteFill style={{ opacity, overflow: "hidden" }}>
-      <Img
-        src={staticFile(`shots/${shot.id}_${vertical ? "v" : "h"}.jpg`)}
-        style={{
-          width: "100%", height: "100%", objectFit: "cover", filter,
-          transform: `translate(${mix(m[2], m[3])}%, ${mix(m[4], m[5])}%) scale(${scale})`,
-        }}
-      />
+      <AbsoluteFill style={{ filter, transform, transformOrigin: "50% 60%" }}>
+        {shot.insert ? (
+          <Insert kind={shot.insert} id={shot.id} now={now} />
+        ) : (
+          <Stage shot={shot} tl={tl} shapes={shapes} t={t} now={now} pan={pan} seed={String(part)} />
+        )}
+      </AbsoluteFill>
+      <Tint mood={shot.mood} />
       {fx.includes("rain") && <Rain />}
       {fx.includes("glow") && <Glow />}
+      {fx.includes("fireflies") && <Fireflies />}
+      {fx.includes("hearts") && <Hearts />}
       <Dust />
       {flash > 0 && <AbsoluteFill style={{ background: "white", opacity: flash }} />}
       {shot.text && shot.tstyle && <TextOverlay style={shot.tstyle} text={shot.text} />}
@@ -56,7 +66,8 @@ const ShotView = ({ shot, dur, first, mouth }: {
 };
 
 export const Part = ({ part }: { part: number }) => {
-  const data = timeline[part - 1];
+  const data = timeline[part - 1] as unknown as PartData & { cues: { time: number; sound: string }[] };
+  const tl: Timeline = { lines: data.lines, duration: data.duration };
   const shots = shotsOf(part);
 
   return (
@@ -65,7 +76,7 @@ export const Part = ({ part }: { part: number }) => {
         const dur = Math.max(1, Math.round((s.end - s.start) * FPS)) + FADE;
         return (
           <Sequence key={s.id} from={Math.round(s.start * FPS)} durationInFrames={dur}>
-            <ShotView shot={s} dur={dur} first={i === 0} mouth={data.mouth} />
+            <ShotView shot={s} dur={dur} first={i === 0} tl={tl} shapes={data.mouth} part={part} />
           </Sequence>
         );
       })}
@@ -83,8 +94,7 @@ export const Part = ({ part }: { part: number }) => {
           <Audio src={staticFile("heartbeat.wav")} volume={0.5} />
         </Sequence>
       )}
-
-      <Captions captions={data.captions} />
+      <Captions captions={timeline[part - 1].captions} />
     </AbsoluteFill>
   );
 };
