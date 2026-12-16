@@ -86,12 +86,12 @@ export const Part = ({ part }: { part: number }) => {
       <Audio src={staticFile("bgm.wav")} loop volume={0.2} />
       {data.cues.map((cue, i) => (
         <Sequence key={i} from={Math.round(cue.time * FPS)} layout="none">
-          <Audio src={staticFile(`${cue.sound}.wav`)} volume={0.45} />
+          <Audio src={staticFile(`${cue.sound}.wav`)} volume={0.30} />
         </Sequence>
       ))}
       {part === 1 && (
         <Sequence durationInFrames={3 * FPS} layout="none">
-          <Audio src={staticFile("heartbeat.wav")} volume={0.5} />
+          <Audio src={staticFile("heartbeat.wav")} volume={0.30} />
         </Sequence>
       )}
       <Captions captions={timeline[part - 1].captions} />
